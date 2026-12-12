@@ -1,0 +1,145 @@
+# Thresholds for the data-quality monitors (DECISIONS.md #029). Project choices, not circulars,
+# so they live here and not in rules.yaml (#029 item 1): there is no circular to cite and
+# nothing to verify against one. What each carries instead is the decision that set it and the
+# measurement behind it.
+#
+# The measurements are scripts/dq_measure.py (23a665d) over the 273 combineoi files from
+# 1 Oct 2025 to 9 Nov 2026; output data/runs/dq_measure_17nov.txt, sha256 0435ee87...0bf1f.
+# "pts" are utilisation points: the change in FutEq OI against the new MWPL, x 100.
+#
+# Each entry: value, operator ("fires when observed <operator> value"; null where the monitor
+# uses the value inside a formula), unit, decision, evidence, and an optional note.
+# The loader (src/sentinel/monitor_config.py) checks every key, type, unit and operator against
+# a fixed schema, and that the thresholds agree with each other.
+
+futeq_jump:
+  normal_pts:
+    value: 12
+    operator: ">"
+    unit: utilisation_points
+    decision: "#029 item 2: alert above 12 pts on normal pairs"
+    evidence: "normal pairs p99.9 11.16; 41 above 12 in the window, about 37 a year"
+  expiry_pts:
+    value: 21
+    operator: ">"
+    unit: utilisation_points
+    decision: "#029 item 2: alert above 21 pts on pairs into or out of expiry"
+    evidence: "into expiry, 0 above 21 pts (max 20.83); out of expiry, 1 (KAYNES, 27-28 Oct 2026)"
+
+split:
+  min_mwpl_ratio:
+    value: 1.9
+    operator: ">="
+    unit: ratio
+    decision: "#029 item 2: a split is an MWPL ratio of at least x1.9"
+    evidence: "no reset ratio outside a split reaches x1.9; the highest is ADANIENT's, well below the x1.9 split line"
+  oi_ratio_tolerance:
+    value: 0.25
+    operator: "<="
+    unit: fraction_of_mwpl_ratio
+    decision: "#029 item 2: with the open-interest ratio within +-25% of the MWPL ratio"
+    evidence: "the six splits in the window sit at 0.900 to 1.235 of their MWPL ratio; HDFCAMC's, on an expiry day, falls outside it"
+    note: "observed is |open-interest ratio / MWPL ratio - 1|"
+
+spike_revert:
+  move_back_pts:
+    value: 4.5
+    operator: ">"
+    unit: utilisation_points
+    decision: "#029 item 3: a move back of more than 4.5 pts the session after an item 2 jump"
+    evidence: "of the 42 item 2 jumps, 6 moved back more than 4.5 pts (about 5 a year), LICI among them"
+
+row_count:
+  notice_drop_rows:
+    value: 4
+    operator: ">"
+    unit: rows
+    decision: "#029 item 4: a drop of more than 4 rows is a notice"
+    evidence: "the year's largest one-day drop is 4 rows (29-30 Dec 2025, an expiry day)"
+  refuse_drop_rows:
+    value: 10
+    operator: ">"
+    unit: rows
+    decision: "#029 item 4: a drop of more than 10 rows refuses the file"
+    evidence: "about 5% of 208 rows; never approached in the window"
+
+reset_mwpl:
+  band_low:
+    value: "2/3"
+    operator: null
+    unit: ratio
+    decision: "#029 item 5: a reset ratio outside exactly 2/3 to 3/2 is a notice"
+    evidence: "3 notices in the 4 observed resets (ADANIENT, DRREDDY, ZYDUSLIFE); x0.6667 would have fired 8"
+    note: "outside means new MWPL < band_low x old MWPL - rounding_shares"
+  band_high:
+    value: "3/2"
+    operator: null
+    unit: ratio
+    decision: "#029 item 5: a reset ratio outside exactly 2/3 to 3/2 is a notice"
+    evidence: "every reset ratio in the window falls inside it except ADANIENT and DRREDDY, both well below the x1.9 split line, and MCX's split"
+    note: "outside means new MWPL > band_high x old MWPL + rounding_shares"
+  rounding_shares:
+    value: 1
+    operator: null
+    unit: shares
+    decision: "#029 item 5: with 1 share allowed for rounding"
+    evidence: "stocks capped at exactly 2/3 or 3/2 land up to one share past it once MWPL is rounded to whole shares"
+
+mwpl_other_days:
+  alert_stocks:
+    value: 3
+    operator: ">="
+    unit: stocks
+    decision: "#029 item 6: three or more stocks with an MWPL change on one non-reset day is an alert"
+    evidence: "9 non-reset days with an MWPL change in the window, each one stock"
+
+fo_list:
+  expiry_vanish_alert_stocks:
+    value: 4
+    operator: ">"
+    unit: stocks
+    decision: "#029 item 7: more than 4 stocks vanishing on the same expiry day alerts for all of them"
+    evidence: "the most that vanished on one expiry day was 4 (30 Dec 2025); 10 of 13 expiry days had none"
+  zero_sessions_before_exit:
+    value: 2
+    operator: ">="
+    unit: sessions
+    decision: "#029 item 7: an exit after two sessions at zero OI is a notice"
+    evidence: "all 11 exits listed at zero were zero on expiry day and the session after, then gone"
+
+# The circular watcher (DECISIONS.md #031 item 5 and its addendum). Project choices, like the
+# monitors' thresholds, so they live here too.
+circulars:
+  warn_after_sessions:
+    value: 1
+    operator: ">="
+    unit: sessions
+    decision: "#031 item 5: one missed session warns, per source, in the report header; never blocks"
+    evidence: "#021 item 7: the 15 Jan 2026 holiday was announced three days ahead, so even a weekly check could miss one"
+  tracked_from:
+    value: 2026-11-19
+    operator: null
+    unit: session
+    decision: "#031 item 5 and addendum: the session the first check covers; a report before it reads not tracked"
+    evidence: "set by hand after the first check in docs/circulars/checks.csv; null until then"
+
+# The evening alert (DECISIONS.md #033 items 9 and 11). Project choices, like the thresholds above.
+alerts:
+  connect_timeout_s:
+    value: 5
+    operator: null
+    unit: seconds
+    decision: "#033 item 11: one try with a timeout; a failed send is recorded and resent by hand, never retried in the run"
+    evidence: "a choice, not a measurement: long enough for a slow connect, short enough that a dead network costs the run seconds"
+  read_timeout_s:
+    value: 10
+    operator: null
+    unit: seconds
+    decision: "#033 item 11: one try with a timeout; a failed send is recorded and resent by hand, never retried in the run"
+    evidence: "a choice, not a measurement: Telegram answers sendMessage in well under a second when it is up"
+  max_message_chars:
+    value: 4096
+    operator: null
+    unit: characters
+    decision: "#033 item 9: one plain-text summary per run, cut before Telegram's limit with \"see the report\""
+    evidence: "Telegram Bot API sendMessage: text of 1 to 4096 characters (platform documentation, not checked against a circular)"

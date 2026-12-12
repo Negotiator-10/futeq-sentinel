@@ -1,0 +1,37 @@
+# The delta harness's own settings (DECISIONS.md #024).
+#
+# These are project choices, not regulatory rules, so they are not in rules.yaml: its loader
+# would report each one as an unverified rule on every run, because no circular sets them
+# (#021 item 6). Each entry still says why it is what it is.
+#
+# Two YAML traps, both refused by the loader rather than read wrongly:
+#   * a number in exponent form needs a dot: 1.0e-6 is a float, 1e-6 is the string "1e-6";
+#   * a time must be quoted: "15:40" is a time, 15:40 unquoted is the integer 940 (base 60).
+
+tolerance:
+  value: 1.0e-6
+  reason: "Absolute. NSE publishes 8 decimals, so its rounding is at most 5e-9; 1e-6 leaves room for differences in how the normal CDF and floats are computed, and for nothing else (#024 item 7)."
+
+bands:
+  value: [1.0e-6, 1.0e-4, 1.0e-3, 1.0e-2]
+  reason: "Counts within each, so the whole spread of errors shows, not one pass mark (#024 item 5)."
+
+moneyness_edges:
+  value: [0.90, 0.97, 1.03, 1.10]
+  reason: "K/S, half-open [low, high), reported by option type: [0, 0.90), [0.90, 0.97), [0.97, 1.03), [1.03, 1.10), [1.10, inf) (#024 item 9)."
+
+days_to_expiry_edges:
+  value: [7, 30, 90]
+  reason: "Time to expiry in days, half-open (low, high]: (0, 7], (7, 30], (30, 90], (90, inf) (#024 item 9)."
+
+valuation_time:
+  value:
+    candidates: ["15:40", "15:30"]
+    sweep_from: "15:00"
+    sweep_to: "16:00"
+  reason: "The valuation time of an end-of-day file is not stated anywhere. The decision is between the candidates, 15:40 first, fitted on NSE's index contracts only. Every minute from sweep_from to sweep_to is also scored, as a diagnostic and not a candidate, so a minimum somewhere else would show (#024 items 3 and 9)."
+
+bse_indices:
+  value: [BANKEX, FOCIT, SENSEX, SENSEX50, SX40]
+  verified: null
+  reason: "In Contract_Delta but not in the NSE F&O bhavcopy, so no NSE file says what they are. Declared indices on my reading of their names as BSE indices; not checked on any BSE or NSE page, so unverified. Kept out of the valuation-time fit and reported as their own group: the index rules are verified only for NSE's indices (#024 item 9)."

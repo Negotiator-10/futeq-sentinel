@@ -1,0 +1,43 @@
+date,kind,description,source
+year_covered,holiday,2025,NSE/FAOP/65588 ref 161/2024 dated 13 Dec 2024 - notifies trading holidays for the calendar year 2025
+2025-01-26,holiday,Republic Day (Sunday),NSE/FAOP/65588 ref 161/2024
+2025-02-26,holiday,Mahashivratri,NSE/FAOP/65588 ref 161/2024
+2025-03-14,holiday,Holi,NSE/FAOP/65588 ref 161/2024
+2025-03-31,holiday,Id-Ul-Fitr / Ramadan Eid,NSE/FAOP/65588 ref 161/2024
+2025-04-06,holiday,Shri Ram Navami (Sunday),NSE/FAOP/65588 ref 161/2024
+2025-04-10,holiday,Shri Mahavir Jayanti,NSE/FAOP/65588 ref 161/2024
+2025-04-14,holiday,Dr Baba Saheb Ambedkar Jayanti,NSE/FAOP/65588 ref 161/2024
+2025-04-18,holiday,Good Friday,NSE/FAOP/65588 ref 161/2024
+2025-05-01,holiday,Maharashtra Day,NSE/FAOP/65588 ref 161/2024
+2025-06-07,holiday,Bakri Id (Saturday),NSE/FAOP/65588 ref 161/2024
+2025-07-06,holiday,Muharram (Sunday),NSE/FAOP/65588 ref 161/2024
+2025-08-15,holiday,Independence Day,NSE/FAOP/65588 ref 161/2024
+2025-08-27,holiday,Ganesh Chaturthi,NSE/FAOP/65588 ref 161/2024
+2025-10-02,holiday,Mahatma Gandhi Jayanti / Dussehra,NSE/FAOP/65588 ref 161/2024
+2025-10-21,special_session,Diwali Laxmi Pujan - Muhurat Trading; timings notified separately,NSE/FAOP/65588 ref 161/2024 - "Muhurat Trading will be conducted on Tuesday October 21 2025"
+chaining_verified,special_session,2025-10-21,observed 11 Nov 2026 (not a circular): combineoi_21102025.zip sha256 532b022eeeb34c67ad48f2b506118d9e7b273b34cee30064754db78207179fde and fo_secban_21102025.csv sha256 fe61a3b6c2a3c6f0db38f7299e8e0f5f286cf8133e15e3d75688e4fa6df2fe3f - both exist and are dated 21-OCT-2025 inside; FutEq OI moved on 209/209 scrips against 20 Oct and again into 23 Oct; MWPL unchanged; Limit for Next Day recomputed on 208/208 both times; the 21 Oct ban list differs from 20 Oct's (RBLBANK released) and 23 Oct's equals it; DECISIONS.md #013
+2025-10-22,holiday,Diwali-Balipratipada,NSE/FAOP/65588 ref 161/2024
+2025-11-05,holiday,Prakash Gurpurb Sri Guru Nanak Dev,NSE/FAOP/65588 ref 161/2024
+2025-12-25,holiday,Christmas,NSE/FAOP/65588 ref 161/2024
+year_covered,holiday,2026,NSE/FAOP/71777 ref 212/2025 dated 12 Dec 2025 - notifies trading holidays for the calendar year 2026
+2026-01-15,holiday,Municipal Corporation Election in Maharashtra,NSE/FAOP/72262 ref 04/2026 dated 12 Jan 2026 - in partial modification of NSE/FAOP/71777
+2026-01-26,holiday,Republic Day,NSE/FAOP/71777 ref 212/2025
+2026-02-15,holiday,Mahashivratri (Sunday),NSE/FAOP/71777 ref 212/2025
+2026-03-03,holiday,Holi,NSE/FAOP/71777 ref 212/2025
+2026-03-21,holiday,Id-Ul-Fitr / Ramadan Eid (Saturday),NSE/FAOP/71777 ref 212/2025
+2026-03-26,holiday,Shri Ram Navami,NSE/FAOP/71777 ref 212/2025
+2026-03-31,holiday,Shri Mahavir Jayanti,NSE/FAOP/71777 ref 212/2025
+2026-04-03,holiday,Good Friday,NSE/FAOP/71777 ref 212/2025
+2026-04-14,holiday,Dr Baba Saheb Ambedkar Jayanti,NSE/FAOP/71777 ref 212/2025
+2026-05-01,holiday,Maharashtra Day,NSE/FAOP/71777 ref 212/2025
+2026-05-28,holiday,Bakri Id,NSE/FAOP/71777 ref 212/2025
+2026-06-26,holiday,Muharram,NSE/FAOP/71777 ref 212/2025
+2026-08-15,holiday,Independence Day (Saturday),NSE/FAOP/71777 ref 212/2025
+2026-09-14,holiday,Ganesh Chaturthi,NSE/FAOP/71777 ref 212/2025
+2026-10-02,holiday,Mahatma Gandhi Jayanti,NSE/FAOP/71777 ref 212/2025
+2026-10-20,holiday,Dussehra,NSE/FAOP/71777 ref 212/2025
+2026-11-08,special_session,Diwali Laxmi Pujan (Sunday) - Muhurat Trading; timings notified separately,NSE/FAOP/71777 ref 212/2025 - "Muhurat Trading will be conducted on Sunday November 08 2026"
+chaining_verified,special_session,2026-11-08,observed 9 Nov 2026 (not a circular): combineoi_08112026.zip sha256 778bb013279b1f3356a5b60d7515369ecbe0a075d8c368d895be3344106fe1d6 and fo_secban_08112026.csv sha256 34b68cb999f6c66dd77274242ab8a478532e4133b17d39b0d083da2bcd2ce042 - both exist and are dated 08-NOV-2026 inside; FutEq OI moved on 218/218 scrips against 6 Nov; MWPL unchanged; Limit for Next Day recomputed from 8 Nov OI on 217/217 (KAYNES No Fresh Positions) - the file names no date for that limit and 9 Nov as the next session is the calendar's inference; DECISIONS.md #013
+2026-11-10,holiday,Diwali-Balipratipada,NSE/FAOP/71777 ref 212/2025
+2026-11-24,holiday,Prakash Gurpurb Sri Guru Nanak Dev,NSE/FAOP/71777 ref 212/2025
+2026-12-25,holiday,Christmas,NSE/FAOP/71777 ref 212/2025

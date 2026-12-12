@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FutEq Sentinel report: 2026-10-13</title>
+<style>
+body { margin: 0; background: #fff; color: #000;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+main { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.5rem; margin: 0 0 .5rem; }
+h2 { font-size: 1.15rem; margin: 1.6rem 0 .5rem; padding-bottom: .2rem;
+  border-bottom: 1px solid #000; }
+h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+p, ul, ol { margin: .4rem 0; }
+a { color: #000; }
+code { font-family: ui-monospace, Consolas, "Courier New", monospace; font-size: .88em;
+  overflow-wrap: anywhere; }
+table { border-collapse: collapse; margin: .5rem 0; display: block; overflow-x: auto;
+  max-width: 100%; }
+th, td { border: 1px solid #000; padding: .2rem .45rem; text-align: left; vertical-align: top; }
+th { font-weight: bold; }
+.summary td:nth-child(2) { font-weight: bold; white-space: nowrap; }
+.missing { border: 2px solid #000; padding: .35rem .6rem; margin: .5rem 0; }
+.missing .kind { font-weight: bold; letter-spacing: .06em; margin: 0 0 .25rem; }
+.note { border: 1px dashed #000; padding: .35rem .6rem; margin: 0 0 1rem; }
+.mark { font-size: .72em; font-weight: bold; border: 1px solid #000; padding: 0 .2em;
+  text-decoration: none; white-space: nowrap; }
+.contents ul { list-style: none; padding-left: 0; }
+.state { font-style: italic; }
+hr { border: 0; border-top: 1px solid #000; margin: 1.5rem 0 .5rem; }
+@media print {
+  @page { margin: 14mm; }
+  body { font-size: 9.5pt; }
+  main { max-width: none; padding: 0; }
+  table { display: table; }
+  .missing, tr, .summary { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  a { text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<div class="note"><p><strong>Synthetic sample.</strong> Rendered by <code>scripts/render_sample_reports.py</code> from the synthetic window in <code>tests/fixtures/synthetic/window/</code>: every scrip, ISIN and figure is made up. Only the date and the trading calendar are real.</p></div>
+<h1>FutEq Sentinel report: 2026-10-13</h1>
+<p>Run <code>25f1376f</code> COMPLETED, forecast for 2026-10-14.</p>
+<p>Circulars: not tracked for this date (the check log begins on 2026-11-19).</p>
+<p>Under review in this run: nothing.</p>
+<h2>Summary</h2>
+<table class="summary">
+<thead><tr><th>item</th><th>state</th><th>detail</th></tr></thead>
+<tbody>
+<tr><td>Run</td><td>completed</td><td>forecast for 2026-10-14</td></tr>
+<tr><td>Circulars</td><td>not tracked</td><td>Circulars: not tracked for this date (the check log begins on 2026-11-19).</td></tr>
+<tr><td>NSE's ban list</td><td>nothing found</td><td>agreed: 7; not compared: 0</td></tr>
+<tr><td>Tomorrow's ban</td><td>shown</td><td>2026-10-14: ENTRYCO, STICKYCO</td></tr>
+<tr><td>Row 6 breaches</td><td>refused</td><td>Refused: missing: Contract_Delta_13102026.csv, Contract_Delta_12102026.csv, positions.csv.</td></tr>
+<tr><td>Row 7 breaches</td><td>refused</td><td>Refused: missing: positions.csv, holders.csv, accounts.csv, Contract_Delta_13102026.csv.</td></tr>
+<tr><td>Penalties</td><td>refused</td><td>Refused: row 7 not checked; nothing priced.</td></tr>
+<tr><td>Refusals</td><td>shown</td><td>refused: row6, row7, futeq, penalty</td></tr>
+<tr><td>Data-quality monitors</td><td>shown</td><td>refuse 0, alert 2, notice 0</td></tr>
+</tbody>
+</table>
+<nav class="contents">
+<h2>Contents</h2>
+<ul>
+<li><a href="#s1">1. Refusals</a> <span class="state">shown</span></li>
+<li><a href="#s2">2. Flag disagreements with NSE</a> <span class="state">nothing found</span></li>
+<li><a href="#s3">3. Row 6 breaches</a> <span class="state">refused</span></li>
+<li><a href="#s4">4. Row 7: entity limits</a> <span class="state">refused</span></li>
+<li><a href="#s5">5. Tomorrow's ban</a> <span class="state">shown</span></li>
+<li><a href="#s6">6. Watchlist: the 80-95% band</a> <span class="state">shown</span></li>
+<li><a href="#s7">7. Checks passed</a> <span class="state">nothing found</span></li>
+<li><a href="#s8">8. FutEq OI from public data</a> <span class="state">refused</span></li>
+<li><a href="#s9">9. Data-quality monitors</a> <span class="state">shown</span></li>
+</ul>
+</nav>
+<section id="s1">
+<h2>1. Refusals</h2>
+<ul>
+<li><strong>row6</strong> refused: missing: Contract_Delta_13102026.csv, Contract_Delta_12102026.csv, positions.csv</li>
+<li><strong>row7</strong> refused: missing: positions.csv, holders.csv, accounts.csv, Contract_Delta_13102026.csv</li>
+<li><strong>futeq</strong> refused: inputs missing: F&amp;O bhavcopy, Contract_Delta</li>
+<li><strong>penalty</strong> refused: row 7 not checked; nothing priced</li>
+</ul>
+</section>
+<section id="s2">
+<h2>2. Flag disagreements with NSE</h2>
+<p>None.<br>
+7 agreed; 0 not compared.</p>
+</section>
+<section id="s3">
+<h2>3. Row 6 breaches</h2>
+<div class="missing">
+<p class="kind">REFUSED</p>
+<p>Refused: missing: Contract_Delta_13102026.csv, Contract_Delta_12102026.csv, positions.csv.</p>
+</div>
+</section>
+<section id="s4">
+<h2>4. Row 7: entity limits</h2>
+<div class="missing">
+<p class="kind">REFUSED</p>
+<p>Refused: missing: positions.csv, holders.csv, accounts.csv, Contract_Delta_13102026.csv.</p>
+</div>
+</section>
+<section id="s5">
+<h2>5. Tomorrow's ban</h2>
+<p>Forecast for 2026-10-14: ENTRYCO, STICKYCO.</p>
+</section>
+<section id="s6">
+<h2>6. Watchlist: the 80-95% band</h2>
+<table>
+<thead><tr><th>scrip</th><th>utilisation</th><th>state</th><th>distance</th></tr></thead>
+<tbody>
+<tr><td>EDGECO</td><td>94.00%</td><td>free</td><td>1.00 pts below the entry; headroom 10,000 shares (NSE: 10,000, within [0, 1))</td></tr>
+<tr><td>ENTRYCO</td><td>93.00%</td><td>banned</td><td>13.00 pts above the exit; must fall by 130,000 shares</td></tr>
+<tr><td>FREECO</td><td>91.00%</td><td>free</td><td>4.00 pts below the entry; headroom 40,000 shares (NSE: 40,000, within [0, 1))</td></tr>
+<tr><td>RELEASECO</td><td>85.00%</td><td>free</td><td>10.00 pts below the entry; headroom 100,000 shares (NSE: 100,000, within [0, 1))</td></tr>
+</tbody>
+</table>
+</section>
+<section id="s7">
+<h2>7. Checks passed</h2>
+<p>Reconciliation against NSE's published headroom: passed.</p>
+<ul>
+<li>7 rows; 5 headroom residual(s) checked in [0, 1); 2 barred row(s), 2 held above the exit.</li>
+</ul>
+</section>
+<section id="s8">
+<h2>8. FutEq OI from public data</h2>
+<div class="missing">
+<p class="kind">REFUSED</p>
+<p>Refused: inputs missing: F&amp;O bhavcopy, Contract_Delta.</p>
+</div>
+</section>
+<section id="s9">
+<h2>9. Data-quality monitors</h2>
+<p>Findings: refuse 0, alert 2, notice 0.</p>
+<p><strong>Alert</strong></p>
+<table>
+<thead><tr><th>monitor</th><th>stock</th><th>reason</th></tr></thead>
+<tbody>
+<tr><td>item 2, FutEq OI jump</td><td>HOLDCO</td><td>FutEq OI moved -18.00 utilisation points from 2026-10-12 to 2026-10-13 (on a normal pair), above 12</td></tr>
+<tr><td>item 2, FutEq OI jump</td><td>STICKYCO</td><td>FutEq OI moved 15.9900 utilisation points from 2026-10-12 to 2026-10-13 (on a normal pair), above 12</td></tr>
+</tbody>
+</table>
+</section>
+<hr>
+<h3>Audit</h3>
+<ul>
+<li>run <code>25f1376f0c524e38b8de5bd1c6d5f670</code>, COMPLETED; trade date 2026-10-13; forecast date 2026-10-14</li>
+<li>started 2026-12-07T15:35:11.854710+00:00, finished 2026-12-07T15:35:11.940636+00:00</li>
+<li>code <code>558f57aedb466c2fd1fb46325914794b4598147f</code>, clean</li>
+<li>rules <code>2b0c0c72d8b2721ad55cbc8eb9fab9191acf7fff53e78e38c714de1a75d37b16</code></li>
+<li>calendar <code>ba5751d0b1cf486fc092fa8edd496756cbb9424a9a919070b826fbd24d4f4962</code></li>
+<li id="assumed">assumed rules, used without a citation: mechanics.delta.expiry_day_end_time_stock</li>
+<li>unverified rules, refused: single_stock.intraday_mwpl.asm_trigger</li>
+<li>rules under review, a logged circular open: none</li>
+<li>alert: not configured (no bot token or chat id in .env)</li>
+<li>inputs:
+<ul>
+<li><code>READING.md</code> <code>1b2e4563a80f934d7808d0b5666ccc88ee4a037060fe8df0bf4dc02874aff09a</code></li>
+<li><code>book.yaml</code> <code>05ce8d8fa400a4af2b16251fd3443ea7ce1b012168ef17abc76869e18ac56335</code></li>
+<li><code>checks.csv</code> <code>4956a111c83c6a50be689f2c846258f6eda76c24eb742498b4df111f8cbaee75</code></li>
+<li><code>combineoi_12102026.zip</code> <code>b1ebec16c99d5443ecb816191bc316e07db1a56f08010606fa2e4010b85c4a8d</code></li>
+<li><code>combineoi_13102026.zip</code> <code>e76f7e197c28af562980381cf078619a52984b38da54c419b32811f7b9e5d38c</code></li>
+<li><code>combineoi_history</code> <code>9044f3becec9b5aac70a43cd9a1b334641e95556473f4ee959269f4352639f1d</code></li>
+<li><code>expiries.csv</code> <code>5d02e17102f37b7f72ffc5efa65dce2bfc057b6501992050500260d8761b4672</code></li>
+<li><code>fo_secban_13102026.csv</code> <code>c851035cb6bf3b0241eb0ead01af52fce9b77d8a477f79b651d08c13c4b61f1d</code></li>
+<li><code>logged.csv</code> <code>412d357cd78e31a2c30012f4e01979b7bab5a69ab27420336d47ad6b46eff26a</code></li>
+<li><code>monitors.yaml</code> <code>daffad8680f2287dfdd2e7d4076db846793e47fc5457829f814e3d9b5bce52ac</code></li>
+<li><code>resolved.csv</code> <code>28886dbf032e73937d7b136c5e0a09e8a5ecda85161e09100491f6861b1fd6ca</code></li>
+</ul></li>
+</ul>
+</main>
+</body>
+</html>

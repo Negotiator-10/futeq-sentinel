@@ -1,0 +1,2 @@
+resolved_at,number,kind,reason
+2026-11-29T20:01:11+05:30,MSD77581,no_change,"Defers the older bhavcopy formats' end (MSD77208); the engine reads only the UDiFF bhavcopy, so no rule or input changes."

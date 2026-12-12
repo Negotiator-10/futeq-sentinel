@@ -1,0 +1,18 @@
+# The prop book's declared first day. A project choice, not a regulatory rule, so it lives here
+# and not in rules.yaml: it has no circular to cite and is never "verified" against one.
+#
+# Why it is declared (DECISIONS.md #016 addendum 2, point 2): row 7 needs yesterday's book to
+# say whether a breach was ACTIVE or PASSIVE. Only on this date is there genuinely no yesterday,
+# and the cause is UNKNOWN. After it, a missing yesterday-book refuses row 7; before it, row 7
+# refuses. Inferring a first run from "no earlier date in the file" would let a truncated file
+# pass as a first run, with every cause quietly UNKNOWN.
+#
+# Tests point RunPaths.book_config at their own file to declare their own start.
+
+start_date: 2026-09-30
+reason: >-
+  The synthetic book's first day (#032 item 1, amending #016 addendum 2). Row 7 runs only on a
+  day with that day's Contract_Delta, so the start must be one; 30 Sep 2026 is the session
+  before the 1 Oct 2026 MWPL reset, which carries the book's passive case. Every day before it
+  refuses row 7 as before the book's start date. It was 1 Oct 2025, the start of the replay
+  window (#020), on which row 7 could not run.

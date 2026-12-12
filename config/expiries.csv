@@ -1,0 +1,20 @@
+date,kind,source
+covered_from,coverage,2025-10-01
+covered_to,coverage,2027-02-28
+2025-10-28,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2025-11-25,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2025-12-30,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-01-27,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-02-24,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-03-30,monthly_expiry,observed: Monday because Tue 31 Mar 2026 is a holiday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-04-28,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-05-26,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-06-30,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-07-28,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-08-25,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-09-29,monthly_expiry,observed: last Tuesday; the market-wide Open Interest fall lands on it (scripts/dq_measure.py section 1)
+2026-10-27,monthly_expiry,the contracts' own XpryDt in BhavCopy_NSE_FO_..._20261027 (docs/READING.md); the Open Interest fall lands on it
+2026-11-23,monthly_expiry,the contracts' own XpryDt in BhavCopy_NSE_FO_..._20261103 (docs/READING.md): Monday because Tue 24 Nov is Guru Nanak Jayanti
+2026-12-29,monthly_expiry,the contracts' own XpryDt in BhavCopy_NSE_FO_..._20261103 (docs/READING.md)
+2027-01-25,monthly_expiry,the contracts' own XpryDt in BhavCopy_NSE_FO_..._20261103 (docs/READING.md): Monday because Tue 26 Jan is Republic Day
+2027-02-23,monthly_expiry,the contracts' own XpryDt in BhavCopy_NSE_FO_..._20261125: the stock futures' third expiry; the last Tuesday of the month
